@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlugIT - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#0f0f0f;
+}
+
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 90px;
+  border-bottom:1px solid #eee;
+}
+
+.logo{
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:0.5px;
+}
+
+nav a{
+  text-decoration:none;
+  font-size:14px;
+  color:#6b6b6b;
+  margin:0 18px;
+  font-weight:500;
+}
+
+.header-actions{
+  display:flex;
+  gap:10px;
+}
+
+.header-actions button{
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:13px;
+  border:1px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+}
+
+.header-actions .primary{
+  background-color: #4a3389;
+  color:#fff;
+  border:none;
+}
+
+
+.hero{
+  padding:60px 90px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+
+.hero-left h1{
+  font-size:52px;
+  line-height:1.05;
+  font-weight:700;
+}
+
+.hero-left p{
+  font-size:15px;
+  color:#666;
+  max-width:500px;
+  margin:20px 0 30px;
+}
+
+.hero-left .btns{
+  display:flex;
+  gap:12px;
+}
+
+.hero-left button{
+  padding:14px 24px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  background:#fff;
+  cursor:pointer;
+}
+
+.hero-left .primary{
+  background-color: #4a3389;
+  color:#fff;
+  border:none;
+}
+
+.hero-right{
+  position:relative;
+}
+
+.hero-right img{
+  width:100%;
+  border-radius:22px;
+}
+
+.hero-right1 img{
+  width:80%;
+  border-radius:22px;
+}
+
+
+.ev-selector{
+  position:absolute;
+  right:-30px;
+  top:20px;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid #eee;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:600;
+  box-shadow:0 20px 40px rgba(0,0,0,0.05);
+}
+
+
+.features{
+  padding:20px 90px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  margin-top:20px;
+}
+
+.feature-card{
+  background:#f7f7f7;
+  border-radius:18px;
+  padding:26px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.feature-card h3{
+  font-size:18px;
+  font-weight:600;
+}
+
+.feature-card p{
+  font-size:14px;
+  color:#666;
+  margin-top:6px;
+  max-width:240px;
+}
+
+.feature-card img{
+  width:150px;
+}
+
+
+.info-strip{
+  padding:50px 90px;
+  font-size:28px;
+  font-weight:600;
+}
+
+.info-strip span{
+  color:#777;
+  font-weight:400;
+}
+
+
+.stats{
+  padding:40px 90px;
+  display:flex;
+  gap:120px;
+}
+
+.stat h2{
+  font-size:42px;
+  font-weight:700;
+}
+
+.stat p{
+  font-size:14px;
+  color:#666;
+  margin-top:6px;
+}
+
+.footer{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    background-color: #f3f3f3;
+
+    p{
+        font-size: 14px;
+        color: #6d6c78;
+    }
+}
+
+
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .features{
+    grid-template-columns:1fr;
+  }
+  .stats{
+    flex-direction:column;
+    gap:40px;
+  }
+}
+
+.modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    background-color: #512e7a38;
+    z-index: 200;
+    
+
+    .modal-content{
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        width: 450px;
+        height: 450px;
+        text-align: center;
+        border: 1px solid #e0dee257;
+        
+
+        .modal-head{
+            display: flex;
+            justify-content: end;
+            
+            span{
+              font-size: 19px;
+              font-weight: 600;
+              cursor: pointer;
+            }
+        }
+
+        .main{
+            width: 100%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 30px;
+
+
+            .title{
+                color: #333;
+                text-align: left;
+                h2{
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: #000;
+                }
+                p{
+                    color: #818181;
+                    margin-bottom: 10px;
+                    margin-top: -5px;
+                }
+            }
+
+            form{
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                div{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #333;
+                    left: auto;
+                    text-align: left;
+
+                    label{
+                        font-size: 14px;
+                    }
+
+                    input{
+                        padding: 10px;
+                        border: 1px solid #ccc;
+                        border-radius: 5px;
+                        font-size: 16px;
+                    }
+                }
+
+                button{
+                    padding: 15px 15px;
+                    background-color: #512e7a;
+                    color: #fff;
+                    border: none;
+                    width: 45%;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    margin-top: 10px;
+                }
+            }
+        }
+
+    }
+}
+</style>
+</head>
+
+<body>
+  <div class="alert">
+    <p class="message"></p>
+  </div>
+  <div class="modal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <span onclick="closeModal()">✕</span>
+      </div>
+      <div class="main" id="modal-main">
+        <div class="register" style="display: none;">
+          <div class="title">
+              <h2>Register</h2>
+              <p>Create a profile with few details</p>
+          </div>
+          <form action="" id="reg_form">
+              <div>
+                <label for="">Email</label>
+                <input type="email" name="email" id="email">
+              </div>
+              <div>
+                <label for="">Password</label>
+                <input type="password" name="password" id="password">
+              </div>
+              <div>
+                <label for="">Confirm Password</label>
+                <input type="password" name="confirm-password" id="confirm-password">
+              </div>
+                <button>Register</button>
+          </form>
+        </div>
+        <div class="login" style="display: none;">
+          <div class="title">
+            <h2>Login</h2>
+            <p>Login to manage dashboard</p>
+          </div>
+          <form action="" id="log_form">
+            <div>
+              <label for="">Email</label>
+              <input type="email" name="email" id="email">
+            </div>
+            <div>
+              <label for="">Password</label>
+              <input type="password" name="password" id="password">
+            </div>
+            <button onclick="">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo"><img src="resources/images/plug_logo_2.png" alt="" width="70px"></div>
+
+    <nav>
+      <a href="#">About Us</a>
+      <a href="#">Product</a>
+      <a href="#">Client</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn">Register</button>
+      <button class="primary" id="btn">Login</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-right">
+      <img src="resources/images/phone.png" alt="EV">
+    </div>
+
+    <div class="hero-left">
+      <h1>Revolutionize Your<br>Charging Business<br>Smarter and Better.</h1>
+
+      <p>
+          <strong>PlugIT</strong> is an all-in-one management platform built for charging businesses.
+          We help you track devices, monitor inventory, and manage operations in real time,
+          all from one simple dashboard.
+      </p>
+
+      <div class="btns">
+        <button class="primary" id="btn">Register</button>
+        <button id="btn">Login</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+
+    <div class="feature-card">
+      <div>
+        <h3>Power Your Business the Smart Way</h3>
+        <p>Manage your charging devices and inventory from one intelligent platform.</p>
+      </div>
+      <img src="resources/images/fill1.png">
+    </div>
+
+    <div class="feature-card">
+      <div>
+        <h3>Everything You Need, One Dashboard</h3>
+        <p>Manage your entire charging operation from a single, intuitive dashboard.</p>
+      </div>
+      <img src="resources/images/fill2.png">
+    </div>
+
+  </section>
+
+  <section class="hero">
+
+    <div class="hero-right1" width="100%">
+      <img src="resources/images/bike.png" alt="phone" class="phone">
+    </div>
+
+    <div class="hero-left">
+      <h1>Smarter Solutions to <br>Power Your Charging Business</h1>
+      <p>
+          Whether you operate EV chargers, power banks, battery swaps, bike chargers, or phone charging stations, 
+          <strong>PlugIT</strong> gives you the tools to run your business efficiently.
+      </p>
+
+      <div class="btns">
+        <button class="primary login">Get Started</button>
+        <button>Read More</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-strip">
+    We’re More Than Just Charging <span>We’re Your Business Control Center</span>
+  </div>
+
+
+  <section class="stats">
+
+    <div class="stat">
+      <h2 class="stat-number" >200+</h2>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="stat">
+      <h2 class="stat-number" >24/7</h2>
+      <p>Always Available</p>
+    </div>
+
+    <div class="stat">
+      <h2 class="stat-number" >99%</h2>
+      <p>Customer Satisfaction</p>
+    </div>
+
+  </section>
+
+  <section class="hero">
+
+    <div class="hero-left">
+      <h1>Built for Growing<br>Charging Businesses.</h1>
+      <p>
+          Whether you manage 10 devices or 10,000, our platform is designed to scale with your business 
+          giving you the performance, reliability, and control you need at every stage of growth.
+      </p>
+
+      <div class="btns">
+        <button class="primary">Get Started</button>
+        <button>Read More</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="resources/images/car1.png" alt="EV">
+
+      <div class="ev-selector">ELECTRIC<br>VEHICLES</div>
+    </div>
+
+  </section>
+
+  <div class="info-strip">
+    Why Choose Us <span>Everything You Need to Stay Powered</span>
+  </div>
+  <section class="features">
+
+    <div class="feature-card">
+      <div>
+        <h3>All-in-One Control</h3>
+        <p>Track devices, manage inventory, monitor performance,
+          and access insights from a single dashboard.
+          No switching tools.</p>
+      </div>
+      <img src="fill2.png">
+    </div>
+
+    <div class="feature-card">
+      <div>
+        <h3>Secure, Reliable, and Easy to Use</h3>
+        <p>We focus on ease of use without compromising security.
+          Your data is protected, your system is stable.</p>
+      </div>
+      <img src="resources/images/security.png">
+    </div>
+
+      <div class="feature-card">
+      <div>
+        <h3>Designed for Real-World Use</h3>
+        <p>Every feature is built with real charging businesses in mind. 
+          </p>
+      </div>
+      <img src="fill2.png">
+    </div>
+
+      <div class="feature-card">
+      <div>
+        <h3>Optimized for Efficiency</h3>
+        <p>Reduce downtime, prevent losses, and operate more efficiently with tools 
+          designed to simplify complex charging operations.</p>
+      </div>
+      <img src="optimize (2).png">
+    </div>
+
+  </section>
+
+  <div class="footer">
+      <p>&copy; 2026 PlugIT. All rights reserved.</p>
+  </div>
+</body>
+
+<script>
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const numbers = entry.target.querySelectorAll('.stat-number');
+                numbers.forEach(number => {
+                    const target = number.textContent;
+                    const isPlus = target.includes('+');
+                    const isPercent = target.includes('%');
+                    const cleanNumber = parseInt(target.replace(/[^0-9]/g, ''));
+                    
+                    let count = 0;
+                    const increment = cleanNumber / 50;
+                    const timer = setInterval(() => {
+                        count += increment;
+                        if (count >= cleanNumber) {
+                            number.textContent = cleanNumber + (isPlus ? '+' : '') + (isPercent ? '%' : '');
+                            clearInterval(timer);
+                        } else {
+                            number.textContent = Math.floor(count) + (isPlus ? '+' : '') + (isPercent ? '%' : '');
+                        }
+                    }, 30);
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stats').forEach(stats => {
+        statsObserver.observe(stats);
+    });
+
+    const buttons = document.querySelectorAll('#btn');
+const modal = document.querySelector(".modal");
+const alertEl = document.querySelector(".alert");
+
+const loginDiv = document.querySelector(".login");
+const regDiv = document.querySelector(".register");
+const logForm = document.querySelector("#log_form");
+const regForm = document.querySelector("#reg_form");
+
+
+const users = []
+
+buttons.forEach((btn)=> {
+    btn.addEventListener('click', () => {
+      modal.style.display = 'flex'
+      
+        if (btn.textContent === 'Register') {
+            regDiv.style.display = 'block'
+            loginDiv.style.display = "none";
+        } else {
+          loginDiv.style.display = 'block'
+          regDiv.style.display = "none";
+        }
+    })
+});
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+regForm.addEventListener('submit', (e) => {
+  e.preventDefault()
+  const formInputs = Array.from( regForm.querySelectorAll('input'))
+
+  const empty = formInputs.find((input) => input.value == '')
+  if (empty) {
+    callAlert(false, alertEl, `${empty.name} cant be empty`);
+    return
+  }
+  const formFill = new FormData(regForm)
+  const user = Object.fromEntries(formFill);
+  users.push(user)
+  callAlert(true, alertEl, 'Registration succesfull');
+});
+
+logForm.addEventListener('submit', (e) => {
+  e.preventDefault()
+  let password = logForm.querySelector('#password').value;
+  let email = logForm.querySelector('#email').value;
+  const formInputs = Array.from(logForm.querySelectorAll("input"));
+  const empty = formInputs.find((input) => input.value == "");
+  if (empty) {
+    callAlert(false, alertEl, `${empty.name} cant be empty`);
+    return;
+  }
+  const login = users.some((user) => user.email === email && user.password == password);
+  if (login) {
+    callAlert(true, alertEl, "Login Sucessful");
+    
+  } else {
+    callAlert(false, alertEl, "incorrect user details");
+  }
+});
+
+function callAlert(condition,element,msg) {
+  if (condition) {
+    element.style.backgroundColor = "green"
+    element.children[0].textContent = msg
+    element.style.right = '10px'
+  } else {
+    element.style.backgroundColor = "red";
+    element.children[0].textContent = msg;
+    element.style.right = "10px";
+  }
+  setTimeout(()=> {
+    element.style = '';
+    element.children[0].textContent = '';
+  },3000)
+}
+
+
+</script>
+</html>
